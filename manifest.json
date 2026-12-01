@@ -1,0 +1,10 @@
+{
+  "name": "MIMY KANGOMBE KAB. Bible",
+  "short_name": "MIMY KANGOMBE KAB",
+  "description": "MIMY KANGOMBE KAB. Bible - Pasteur titulaire Centre Missionnaire Sacerdoce Royal - Créée par Ingénieur MBWANGI CP KIVANGA",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0a0a2a",
+  "theme_color": "#f5b301",
+  "icons": [{"src": "icon.png","sizes": "512x512","type": "image/png"}]
+}

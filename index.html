@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIMY KANGOMBE KAB. Bible</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f5b301">
+</head>
+<body>
+
+<div class="fond-anime">
+  <div class="boule b1"></div><div class="boule b2"></div><div class="boule b3"></div><div class="boule b4"></div><div class="boule b5"></div>
+  <div class="etoile e1">✦</div><div class="etoile e2">✦</div><div class="etoile e3">✦</div><div class="etoile e4">✦</div>
+</div>
+
+<!-- ===== PAGE 1 : ACCUEIL ===== -->
+<div id="accueil">
+  <div class="accueil-logo">📖</div>
+  <h1 class="titre-bouge">MIMY <span>KANGOMBE KAB.</span><br>Bible</h1>
+  <p class="sous-titre">Pasteur Titulaire de l'Église<br><b>Centre Missionnaire Sacerdoce Royal</b></p>
+  <div class="mots-bouge"><span>✦ FOI ✦</span><span>✦ AMOUR ✦</span><span>✦ PAIX ✦</span><span>✦ ESPÉRANCE ✦</span><span>✦ GRÂCE ✦</span></div>
+  <h2 class="bienvenue">BIENVENUE <br>À MA BIBLE</h2>
+  <p class="verset-accueil">"Ta Parole est une lampe qui éclaire mes pas"</p>
+  <p class="defile">Genèse à Apocalypse • 66 Livres • Chapitres • Versets • Couleur 🎨 • Audio 🎧</p>
+  <button class="btn-entrer" onclick="playTec();allerLivres()">📖 ENTRER DANS MA BIBLE ➡</button>
+  <button class="btn-rapide" onclick="playTec();allerLivres();ouvrirLivre('Jean')">⚡ LIRE JEAN DIRECT</button>
+  <button class="btn-audio-accueil" onclick="playTec();lireAudio('Dieu a aimé le monde d un amour tellement fort, qu Il a donné ce qu Il avait de plus précieux : Son Fils unique.')">🎧 ÉCOUTER JEAN 3:16 EN AUDIO</button>
+  <button class="btn-bio-accueil" onclick="playTec();allerBio()">👨‍💻 VOIR BIOGRAPHIE DE L'AUTEUR</button>
+  <button id="btnInstall" class="btn-install" onclick="playTec();installerApp()">📲 INSTALLER GRATUIT</button>
+  <p class="defile">Gratuit - Sans Play Store - Marche sans internet après installation</p>
+</div>
+
+<!-- ===== PAGE 2 : LIVRES ===== -->
+<div id="pageLivres" style="display:none">
+<header>
+<h1>📖 MIMY KANGOMBE KAB. Bible</h1>
+<p><b>Pasteur Titulaire</b> - Centre Missionnaire Sacerdoce Royal</p>
+<div class="menu-haut">
+<button onclick="playTec();allerAccueil()">🏠 Accueil</button>
+<button onclick="playTec();allerBio()">👨‍💻 Biographie</button>
+<button onclick="playTec();toggleMode()">🌙 / ☀️ Nuit</button>
+</div>
+</header>
+<div class="marquee-top"><span>✦ BIENVENUE À MA BIBLE ✦ FOI ✦ AMOUR ✦ PAIX ✦ ESPÉRANCE ✦ GRÂCE ✦ GENÈSE À APOCALYPSE ✦&nbsp;</span><span>✦ BIENVENUE À MA BIBLE ✦ FOI ✦ AMOUR ✦ PAIX ✦ ESPÉRANCE ✦ GRÂCE ✦ GENÈSE À APOCALYPSE ✦&nbsp;</span></div>
+<div class="search-box">
+<input type="text" id="search" placeholder="🔍 Cherche un mot... ex: amour, foi, paix" oninput="rechercher()">
+</div>
+<div class="tabs">
+<button id="btnTous" class="active" onclick="playTec();showTous()">📖 TOUS ENSEMBLE - 1 À 66</button>
+<button id="btnSepare" onclick="playTec();showSepare()">📜✝️ SÉPARÉS<br><small>Ancien / Nouveau</small></button>
+</div>
+<div id="separeBox" style="display:none; padding:0 15px 15px;">
+<button class="btn" onclick="playTec();showTestament('AT')">📜 ANCIEN TESTAMENT SEUL (1-39)</button>
+<button class="btn" style="background:#f5b301;color:#000" onclick="playTec();showTestament('NT')">✝️ NOUVEAU TESTAMENT SEUL (40-66)</button>
+</div>
+<div id="livres" class="grid"></div>
+<div class="rappel">
+<b>🔔 RAPPELS MIMY KANGOMBE KAB</b><br>
+<span id="rappelText">Active tes rappels.</span><br>
+<button onclick="playTec();activerRappel()">✅ Activer Rappels 06:00 - 12:00 - 20:00</button>
+</div>
+<footer><b>MIMY KANGOMBE KAB. Bible</b><br>📱 0834209244 • 📧 mbwangiexauce70@gmail.com<br>© 2026 - Créée par Ing. MBWANGI CP KIVANGA</footer>
+</div>
+
+<!-- ===== PAGE 3 : CHAPITRES ===== -->
+<div id="pageChapitres" style="display:none">
+<header>
+<h1 id="titreChapitres">📖 Chapitres</h1>
+<p id="sousTitreChapitres"></p>
+<div class="menu-haut">
+<button onclick="playTec();allerLivres()">⬅ Tous les Livres</button>
+<button onclick="playTec();allerBio()">👨‍💻 Biographie</button>
+<button onclick="playTec();allerAccueil()">🏠 Accueil</button>
+</div>
+</header>
+<div class="barre-info">👆 <b>ÉTAPE 2 :</b> Choisis un chapitre. Après, tu verras seulement les versets de ce chapitre.</div>
+<div id="chapitres" class="grid-chapitres"></div>
+<footer><b>MIMY KANGOMBE KAB. Bible</b><br>📱 0834209244 • © 2026 - Ing. MBWANGI CP KIVANGA</footer>
+</div>
+
+<!-- ===== PAGE 4 : VERSETS ===== -->
+<div id="pageVersets" style="display:none">
+<header>
+<h1 id="titreVersets">📖 Versets</h1>
+<p id="sousTitreVersets"></p>
+<div class="menu-haut">
+<button onclick="playTec();retourChapitres()">⬅ Chapitres</button>
+<button onclick="playTec();allerLivres()">📖 Livres</button>
+<button onclick="playTec();allerAccueil()">🏠 Accueil</button>
+</div>
+</header>
+<div class="barre-audio">
+  <b>🎧 AUDIO + 🎨 COULEUR</b><br>
+  <span id="audioTexte">Clique sur un verset pour le marquer par couleur, ou sur 🎧 pour l'écouter.</span><br>
+  <button onclick="playTec();arreterAudio()">⏹️ ARRÊTER AUDIO</button>
+  <button onclick="playTec();effacerMarquages()">🗑️ Effacer marquages</button>
+</div>
+<div id="versets" class="lecture"></div>
+<div class="nav-versets">
+<button id="btnChapPrev" onclick="playTec();chapitrePrecedent()">⬅ Chapitre Précédent</button>
+<button id="btnChapNext" onclick="playTec();chapitreSuivant()">Chapitre Suivant ➡</button>
+</div>
+<footer><b>MIMY KANGOMBE KAB. Bible</b><br>📱 0834209244 • © 2026 - Ing. MBWANGI CP KIVANGA</footer>
+</div>
+
+<!-- ===== PAGE 5 : BIOGRAPHIE - SÉPARÉE ===== -->
+<div id="pageBio" style="display:none">
+<header>
+<h1>👨‍💻 BIOGRAPHIE</h1>
+<p>Auteur de l'application</p>
+<div class="menu-haut">
+<button onclick="playTec();allerAccueil()">🏠 Accueil</button>
+<button onclick="playTec();allerLivres()">📖 Bible</button>
+</div>
+</header>
+<div class="bio-page">
+  <div class="bio-photo">👨‍💻</div>
+  <h2>Créée par Ingénieur<br>MBWANGI CP KIVANGA</h2>
+  <p><b>Né le 13 décembre 2004</b></p>
+  <p>Président de la Jeunesse de l'Église<br><b>Centre Missionnaire Sacerdoce Royal</b></p>
+  <p>Ingénieur en Conception et Analyse<br>Développement Web et Applications</p>
+  <hr>
+  <h3>📞 CONTACTS</h3>
+  <div class="contacts">
+    <a href="tel:+243834209244" onclick="playTec()">📱 0834209244</a>
+    <a href="mailto:mbwangiexauce70@gmail.com" onclick="playTec()">📧 mbwangiexauce70@gmail.com</a>
+    <a href="https://wa.me/243834209244" target="_blank" onclick="playTec()">💬 WhatsApp : 0834209244</a>
+    <p>📘 Facebook : ingénieur mbwangi cp kivanga<br>🎵 TikTok : ingénieur mbwangi cp kivanga</p>
+  </div>
+  <p class="bio-date">Cette application a été créée le 13 déc 2026</p>
+  <button class="btn-entrer" onclick="playTec();allerLivres()">📖 RETOURNER À LA BIBLE ➡</button>
+</div>
+</div>
+
+<script src="bible.js"></script>
+<script>
+function allerAccueil(){cacherTout();document.getElementById('accueil').style.display='flex';window.scrollTo(0,0);}
+function allerLivres(){cacherTout();document.getElementById('pageLivres').style.display='block';window.scrollTo(0,0);}
+function allerBio(){cacherTout();document.getElementById('pageBio').style.display='block';window.scrollTo(0,0);}
+function allerChapitres(){cacherTout();document.getElementById('pageChapitres').style.display='block';window.scrollTo(0,0);}
+function allerVersets(){cacherTout();document.getElementById('pageVersets').style.display='block';window.scrollTo(0,0);}
+function cacherTout(){
+  ['accueil','pageLivres','pageChapitres','pageVersets','pageBio'].forEach(id=>{
+    let e=document.getElementById(id); if(e) e.style.display='none';
+  });
+}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e)=>{e.preventDefault();deferredPrompt=e;});
+function installerApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}else{alert("Sur Android : 3 points en haut -> Installer l'application\nSur iPhone : Partager -> Ajouter à l'écran d'accueil");}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
