@@ -184,6 +184,10 @@ const VERSETS = {
 "Genèse 2": [
 {ref:"Genèse 2:7", texte:"Dieu a pris de la poussière, Il l'a modelée, et Il a soufflé en elle Son souffle de vie. Et l'homme est devenu vivant."}
 ],
+"Genèse 3": [
+{ref:"Genèse 1:1", texte:"Au tout début, quand rien n'existait encore, Dieu a posé la première pierre de tout ce qu'on voit : le ciel et la terre. C'est Lui qui a commencé l'histoire."},
+{ref:"Genèse 1:27", texte:"Dieu a façonné l'homme à Son image. Il ne l'a pas fait au hasard, Il a mis en lui un peu de Lui-même."}
+],
 "Exode 3": [
 {ref:"Exode 3:14", texte:"Dieu a dit à Moïse : Je suis Celui qui suis. Dis-leur que Celui qui existe vraiment t'a envoyé."}
 ],
